@@ -2,7 +2,7 @@ from typing import Dict, List, Optional
 
 from pydantic import BaseModel, Field
 
-
+# 발사 조건과 행성 크기·질량 배율을 담는 궤적 예측 요청 모델
 class PredictRequest(BaseModel):
     angle: float
     vertical_angle: float
@@ -13,7 +13,7 @@ class PredictRequest(BaseModel):
     mass_scales: Dict[str, float] = Field(default_factory=dict)
     radius_scales: Dict[str, float] = Field(default_factory=dict)
 
-
+# 계산된 궤적, 속도, 충돌 및 최근접 접근 정보를 담는 응답 모델
 class PredictResponse(BaseModel):
     positions: List[List[float]]
     speeds: List[float]

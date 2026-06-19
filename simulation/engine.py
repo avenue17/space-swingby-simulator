@@ -6,7 +6,7 @@ from .models import PredictRequest, PredictResponse
 from .planets import Planet, make_planets
 from .vector import Vec3, lerp
 
-
+# 중력 가속도 계산과 RK4 적분을 제공하는 시뮬레이터 기반 클래스# 중력 가속도 계산과 RK4 적분을 제공하는 시뮬레이터 기반 클래스
 class BaseSimulator:
     def __init__(self, planets: List[Planet], request: PredictRequest):
         self._planets = planets
@@ -115,7 +115,7 @@ class BaseSimulator:
 
         return nearest_distance, nearest_influence_ratio, nearest_radius_ratio
 
-
+# 근접 천체 및 속도에 따라 시간 간격을 세분화하는 적응형 적분기
 class AdaptiveSimulator(BaseSimulator):
     def choose_substeps(self, position: Vec3, velocity: Vec3, t: float):
         acceleration = self.total_acceleration(position, t).length()
@@ -159,7 +159,7 @@ class AdaptiveSimulator(BaseSimulator):
 
         return current_position, current_velocity
 
-
+# 행성과의 충돌 검출 및 최근접 접근 정보를 관리하는 클래스
 class CollisionManager:
     def __init__(self, planets: List[Planet]):
         self._planets = planets
@@ -234,7 +234,7 @@ class CollisionManager:
 
         return closest_name, closest_distance, closest_influence_radius, inside_influence_name
 
-
+# 궤적 계산, 충돌 검사, 결과 생성까지 수행하는 예측 엔진
 class TrajectoryPredictor:
     def __init__(self, request: PredictRequest):
         self.request = request

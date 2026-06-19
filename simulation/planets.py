@@ -11,6 +11,7 @@ from .vector import Vec3
 
 
 @dataclass
+# 행성의 물리량과 궤도 계산 기능을 담는 천체 데이터 클래스
 class Planet:
     name: str
     mass: float

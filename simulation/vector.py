@@ -3,11 +3,12 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
+# 3차원 벡터 연산을 위한 불변 벡터 클래스
 class Vec3:
     x: float
     y: float
     z: float
-
+    #벡터 계산기
     def add(self, other):
         return Vec3(self.x + other.x, self.y + other.y, self.z + other.z)
 

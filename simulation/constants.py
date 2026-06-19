@@ -7,7 +7,7 @@ ORBIT_DISTANCE_SCALE = 1.75
 WORLD_LIMIT = 5200
 
 MAX_SUBSTEPS = 6
-
+#실제 행성 데이터(초기값)
 CUSTOM_PLANET_DATA = [
     {"name": "Sun", "mass": 12000, "radius": 28, "orbit_radius": 0, "angular_speed": 0, "initial_angle": 0, "inclination": 0, "ascending_node": 0, "influence_radius": 135, "color": 0xffcc33},
     {"name": "Mercury", "mass": 90, "radius": 5, "orbit_radius": 80, "angular_speed": 0.045, "initial_angle": 0.4, "inclination": 7.0, "ascending_node": 48.3, "influence_radius": 24, "color": 0x999999},
